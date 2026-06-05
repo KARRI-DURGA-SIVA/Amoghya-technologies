@@ -5,6 +5,11 @@
 (function(){
 'use strict';
 
+if (typeof document === 'undefined') {
+  require('./server');
+  return;
+}
+
 /* ── HELPERS ─────────────────────────────────── */
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
