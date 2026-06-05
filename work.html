@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work — Amoghya Technologies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ══════════════════════════════════════════════
+   WORK — CINEMATIC SCROLL STACK
+══════════════════════════════════════════════ */
+
+/* ── HERO ─────────────────────────────────────── */
+.wk-hero {
+  position: relative;
+  height: 100vh; min-height: 660px;
+  display: flex; align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--bdr);
+}
+.wk-hero-bg-word {
+  position: absolute;
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(180px, 30vw, 380px);
+  font-weight: 800; line-height: 1;
+  letter-spacing: -.04em; text-transform: uppercase;
+  -webkit-text-stroke: 1px rgba(240,235,225,.04);
+  color: transparent;
+  right: -.04em; bottom: -.1em;
+  pointer-events: none; user-select: none; z-index: 0;
+  will-change: transform;
+}
+.wk-hero-grid {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(240,235,225,.014) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(240,235,225,.014) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, black 0%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, black 0%, transparent 75%);
+}
+.wk-hero-glow {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse 50% 55% at 20% 50%, rgba(0,217,255,.03) 0%, transparent 70%);
+}
+.wk-hero-content {
+  position: relative; z-index: 5;
+  padding: 0 80px;
+  will-change: transform;
+}
+.wk-hero-eyebrow {
+  font-size: 10px; letter-spacing: .42em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 30px;
+  display: flex; align-items: center; gap: 16px;
+  animation: fadeUp .7s .15s cubic-bezier(.16,1,.3,1) both;
+}
+.wk-hero-eyebrow::before {
+  content: ''; display: block;
+  width: 28px; height: 1px; background: var(--gold); flex-shrink: 0;
+}
+.wk-hero-h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(72px, 11vw, 148px);
+  font-weight: 800; line-height: .88;
+  letter-spacing: -.03em; text-transform: uppercase;
+}
+.wk-hero-line { overflow: hidden; }
+.wk-hero-line span {
+  display: block;
+  animation: slideUp 1.1s cubic-bezier(.16,1,.3,1) both;
+}
+.wk-hero-line:nth-child(1) span { animation-delay: .06s; }
+.wk-hero-line:nth-child(2) span {
+  animation-delay: .17s;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(240,235,225,.28);
+}
+.wk-hero-meta {
+  margin-top: 52px; display: flex; align-items: center; gap: 44px;
+  animation: fadeUp .85s .46s cubic-bezier(.16,1,.3,1) both;
+}
+.wk-hero-stat { display: flex; flex-direction: column; }
+.wk-hero-val {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(40px, 5.5vw, 68px);
+  font-weight: 800; line-height: 1; letter-spacing: -.03em;
+}
+.wk-hero-val.v-cyan  { color: var(--cyan); }
+.wk-hero-val.v-gold  { color: var(--gold); }
+.wk-hero-stat-lbl {
+  font-size: 9px; letter-spacing: .32em; text-transform: uppercase;
+  color: var(--fg2); margin-top: 6px;
+}
+.wk-hero-sep {
+  width: 1px; height: 52px; background: var(--bdr2); flex-shrink: 0;
+}
+.wk-hero-desc {
+  font-size: 14px; color: var(--fg2); line-height: 1.78;
+  max-width: 270px;
+}
+.wk-hero-scroll {
+  position: absolute; bottom: 34px; left: 80px;
+  display: flex; align-items: center; gap: 14px;
+  font-size: 9px; letter-spacing: .32em; text-transform: uppercase;
+  color: var(--fg2);
+  animation: fadeUp .7s .65s cubic-bezier(.16,1,.3,1) both;
+}
+.wk-scroll-bar { width: 38px; height: 1px; background: linear-gradient(to right, var(--gold), transparent); }
+
+/* ── STACK WRAPPER ─────────────────────────────── */
+.wk-stack-wrap { position: relative; }
+.wk-stack {
+  position: relative;
+  height: 100vh; min-height: 660px;
+  overflow: hidden;
+}
+
+/* ── PANEL ─────────────────────────────────────── */
+.wk-panel {
+  position: absolute; inset: 0;
+  display: grid; grid-template-columns: 44% 56%;
+  will-change: transform;
+  overflow: hidden;
+}
+
+/* Background atmosphere */
+.wkp-bg-grad {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+}
+.wkp-orb {
+  position: absolute; top: -120px; left: -80px;
+  width: 480px; height: 480px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--pc-rgb), .06) 0%, transparent 70%);
+  z-index: 1; pointer-events: none;
+}
+.wkp-overlay {
+  position: absolute; inset: 0; z-index: 15;
+  background: var(--bg); opacity: 0; pointer-events: none;
+}
+
+/* ── INFO PANE ─────────────────────────────────── */
+.wkp-info {
+  position: relative; z-index: 10;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 92px 60px 80px 80px;
+  background: var(--bg);
+  border-right: 1px solid var(--bdr);
+  overflow: hidden;
+}
+.wkp-ghost-num {
+  position: absolute; bottom: -32px; left: -10px;
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(160px, 22vw, 280px);
+  font-weight: 800; line-height: 1; letter-spacing: -.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(240,235,225,.04);
+  pointer-events: none; user-select: none; z-index: 0;
+}
+.wkp-info-inner { position: relative; z-index: 2; }
+
+.wkp-top-row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 38px;
+}
+.wkp-idx {
+  font-family: 'Syne', sans-serif; font-size: 11px;
+  font-weight: 700; letter-spacing: .22em;
+  color: rgba(240,235,225,.2);
+}
+.wkp-year {
+  font-size: 10px; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--fg2);
+}
+
+.wkp-tag {
+  font-size: 10px; letter-spacing: .38em; text-transform: uppercase;
+  color: var(--pc); margin-bottom: 18px;
+  display: flex; align-items: center; gap: 12px;
+  opacity: 0; transform: translateX(-20px);
+  transition: opacity .5s .04s cubic-bezier(.16,1,.3,1),
+              transform .5s .04s cubic-bezier(.16,1,.3,1);
+}
+.wkp-tag::before {
+  content: ''; display: block;
+  width: 18px; height: 1px; background: var(--pc); flex-shrink: 0;
+}
+.wk-panel.wk-active .wkp-tag { opacity: 1; transform: translateX(0); }
+
+.wkp-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(38px, 4.8vw, 68px);
+  font-weight: 800; line-height: .9; letter-spacing: -.025em;
+  margin-bottom: 24px;
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .55s .12s cubic-bezier(.16,1,.3,1),
+              transform .55s .12s cubic-bezier(.16,1,.3,1);
+}
+.wk-panel.wk-active .wkp-title { opacity: 1; transform: translateY(0); }
+
+.wkp-desc {
+  font-size: 14px; color: var(--fg2); line-height: 1.82;
+  max-width: 370px; margin-bottom: 30px;
+  opacity: 0; transform: translateY(18px);
+  transition: opacity .5s .2s cubic-bezier(.16,1,.3,1),
+              transform .5s .2s cubic-bezier(.16,1,.3,1);
+}
+.wk-panel.wk-active .wkp-desc { opacity: 1; transform: translateY(0); }
+
+.wkp-tech {
+  display: flex; flex-wrap: wrap; gap: 7px;
+  margin-bottom: 38px;
+  opacity: 0; transform: translateY(12px);
+  transition: opacity .48s .28s cubic-bezier(.16,1,.3,1),
+              transform .48s .28s cubic-bezier(.16,1,.3,1);
+}
+.wk-panel.wk-active .wkp-tech { opacity: 1; transform: translateY(0); }
+.wkp-tech span {
+  font-size: 9px; letter-spacing: .18em; text-transform: uppercase;
+  padding: 5px 13px;
+  border: 1px solid var(--bdr); border-radius: 2px;
+  color: var(--fg2);
+  transition: border-color .25s, color .25s;
+}
+.wkp-tech span:hover {
+  border-color: var(--pc); color: var(--pc);
+}
+
+.wkp-cta {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 11px; font-weight: 600; letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--pc);
+  opacity: 0; transform: translateY(10px);
+  transition: opacity .45s .34s cubic-bezier(.16,1,.3,1),
+              transform .45s .34s cubic-bezier(.16,1,.3,1),
+              gap .25s;
+}
+.wk-panel.wk-active .wkp-cta { opacity: 1; transform: translateY(0); }
+.wkp-cta:hover { gap: 20px; }
+.wkp-cta svg {
+  width: 14px; height: 14px;
+  stroke: currentColor; fill: none;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.wkp-accent-bar {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--pc), transparent 65%);
+  opacity: .5;
+}
+
+/* ── VISUAL PANE ───────────────────────────────── */
+.wkp-visual {
+  position: relative; overflow: hidden;
+  background: var(--bg2);
+}
+.wkp-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  filter: brightness(.72) saturate(1.12);
+  transition: transform .85s cubic-bezier(.16,1,.3,1),
+              filter .5s;
+  will-change: transform;
+}
+.wk-panel.wk-active .wkp-img {
+  transform: scale(1.04);
+  filter: brightness(.78) saturate(1.18);
+}
+.wkp-color-wash {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(150deg,
+    rgba(var(--pc-rgb), .13) 0%,
+    rgba(var(--pc-rgb), .04) 40%,
+    transparent 65%
+  );
+}
+.wkp-vis-gradient {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: linear-gradient(to right, var(--bg) 0%, transparent 15%);
+}
+.wkp-vis-num {
+  position: absolute; bottom: -24px; right: -8px;
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(150px, 18vw, 230px);
+  font-weight: 800; line-height: 1;
+  color: transparent; letter-spacing: -.04em;
+  -webkit-text-stroke: 1px rgba(var(--pc-rgb), .25);
+  pointer-events: none; user-select: none; z-index: 4;
+  transition: -webkit-text-stroke-color .5s;
+}
+.wk-panel.wk-active .wkp-vis-num {
+  -webkit-text-stroke-color: rgba(var(--pc-rgb), .35);
+}
+.wkp-vis-label {
+  position: absolute; bottom: 26px; left: 26px;
+  font-size: 9px; letter-spacing: .3em; text-transform: uppercase;
+  color: rgba(240,235,225,.45); z-index: 5;
+}
+.wkp-vis-border {
+  position: absolute; inset: 0;
+  border-left: 1px solid rgba(var(--pc-rgb), .08);
+  z-index: 6; pointer-events: none;
+  transition: border-color .5s;
+}
+.wk-panel.wk-active .wkp-vis-border {
+  border-color: rgba(var(--pc-rgb), .2);
+}
+
+/* ── HUD ───────────────────────────────────────── */
+.wk-hud {
+  position: absolute;
+  top: 26px; left: 50%; transform: translateX(-50%);
+  z-index: 50;
+  display: flex; align-items: center; gap: 16px;
+  pointer-events: none;
+}
+.wk-hud-pill {
+  padding: 7px 18px;
+  border: 1px solid var(--bdr);
+  border-radius: 40px;
+  background: rgba(7,7,7,.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-size: 10px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--fg2);
+  white-space: nowrap;
+  transition: color .35s;
+}
+.wk-hud-count {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: .18em; color: var(--gold);
+  padding: 7px 16px;
+  border: 1px solid var(--bdr);
+  border-radius: 40px;
+  background: rgba(7,7,7,.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* ── SIDE DOTS ─────────────────────────────────── */
+.wk-dots {
+  position: absolute; right: 26px; top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.wk-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: rgba(240,235,225,.16);
+  transition: background .35s, transform .35s, border-radius .35s;
+  cursor: pointer;
+}
+.wk-dot.active {
+  background: var(--gold);
+  transform: scaleX(3.2);
+  border-radius: 3px;
+}
+
+/* ── SPINE ─────────────────────────────────────── */
+.wk-spine {
+  position: absolute;
+  left: calc(44% - 0.5px);
+  top: calc(50% - 55px);
+  width: 1px; height: 110px;
+  background: rgba(240,235,225,.07); z-index: 20;
+}
+.wk-spine-fill {
+  width: 100%; height: 0%;
+  background: var(--gold);
+}
+
+/* ── SCROLL HINT (inside stack) ────────────────── */
+.wk-stack-hint {
+  position: absolute; bottom: 28px; left: 80px;
+  font-size: 9px; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--fg2); z-index: 50; pointer-events: none;
+  display: flex; align-items: center; gap: 12px;
+}
+.wk-stack-hint-line {
+  width: 28px; height: 1px;
+  background: linear-gradient(to right, var(--fg2), transparent);
+}
+
+/* ── CTA SECTION ───────────────────────────────── */
+.wk-cta-section {
+  position: relative; overflow: hidden;
+  padding: 160px 80px;
+  border-top: 1px solid var(--bdr);
+}
+.wk-cta-inner {
+  max-width: 1260px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr auto;
+  align-items: center; gap: 80px;
+}
+.wk-cta-orb {
+  position: absolute; left: -100px; top: 50%;
+  transform: translateY(-50%);
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(196,164,107,.03) 0%, transparent 70%);
+  pointer-events: none;
+}
+.wk-cta-h {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 800; line-height: .92; letter-spacing: -.026em;
+  position: relative; z-index: 2;
+}
+.wk-cta-h .hl { color: var(--cyan); }
+.wk-cta-h .hl2 { color: var(--gold); }
+.wk-cta-sub {
+  font-size: 15px; color: var(--fg2); line-height: 1.78;
+  max-width: 360px; margin-top: 24px;
+  position: relative; z-index: 2;
+}
+.wk-cta-btns {
+  display: flex; flex-direction: column; gap: 14px;
+  position: relative; z-index: 2; flex-shrink: 0;
+}
+</style>
+</head>
+<body>
+<div id="page-veil"></div>
+<div id="cur-label"></div>
+<div id="scroll-progress"></div>
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo">Amogh<b>ya</b></a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="work.html" class="active">Work</a></li>
+    <li><a href="process.html">Process</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Start a Project</a>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<section class="wk-hero" id="wk-hero">
+  <div class="wk-hero-grid"></div>
+  <div class="wk-hero-glow"></div>
+  <div class="wk-hero-bg-word" aria-hidden="true">WORK</div>
+
+  <div class="wk-hero-content">
+    <div class="wk-hero-eyebrow">Amoghya Technologies — Portfolio</div>
+    <h1 class="wk-hero-h1">
+      <div class="wk-hero-line"><span>Selected</span></div>
+      <div class="wk-hero-line"><span>Projects</span></div>
+    </h1>
+    <div class="wk-hero-meta">
+      <div class="wk-hero-stat">
+        <div class="wk-hero-val v-cyan">06</div>
+        <div class="wk-hero-stat-lbl">Projects</div>
+      </div>
+      <div class="wk-hero-sep"></div>
+      <div class="wk-hero-stat">
+        <div class="wk-hero-val v-gold">2024</div>
+        <div class="wk-hero-stat-lbl">Year</div>
+      </div>
+      <div class="wk-hero-sep"></div>
+      <p class="wk-hero-desc">Premium digital products, AI solutions, and brand experiences built for the next generation of businesses.</p>
+    </div>
+  </div>
+
+  <div class="wk-hero-scroll">
+    <div class="wk-scroll-bar"></div>
+    Scroll to Explore
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CINEMATIC SCROLL STACK
+════════════════════════════════════════════ -->
+<div class="wk-stack-wrap">
+<div class="wk-stack" id="wk-stack">
+
+  <!-- HUD -->
+  <div class="wk-hud" id="wk-hud">
+    <div class="wk-hud-pill" id="wk-hud-label">Stellar Brand Studio</div>
+    <div class="wk-hud-count" id="wk-hud-count">01 / 06</div>
+  </div>
+
+  <!-- Side dots -->
+  <div class="wk-dots" id="wk-dots">
+    <div class="wk-dot active"  data-i="0"></div>
+    <div class="wk-dot" data-i="1"></div>
+    <div class="wk-dot" data-i="2"></div>
+    <div class="wk-dot" data-i="3"></div>
+    <div class="wk-dot" data-i="4"></div>
+    <div class="wk-dot" data-i="5"></div>
+  </div>
+
+  <!-- Spine -->
+  <div class="wk-spine"><div class="wk-spine-fill" id="wk-spine-fill"></div></div>
+
+  <!-- Scroll hint -->
+  <div class="wk-stack-hint">
+    <div class="wk-stack-hint-line"></div>
+    Scroll to navigate
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       PROJECT 01 — STELLAR BRAND STUDIO
+  ────────────────────────────────────────── -->
+  <div class="wk-panel wk-active" id="wkp-0"
+       style="--pc:#00D9FF;--pc-rgb:0,217,255">
+    <div class="wkp-orb"></div>
+    <div class="wkp-overlay" id="wkp-ov-0"></div>
+
+    <!-- Info -->
+    <div class="wkp-info">
+      <div class="wkp-ghost-num">01</div>
+      <div class="wkp-info-inner">
+        <div class="wkp-top-row">
+          <span class="wkp-idx">01 / 06</span>
+          <span class="wkp-year">2024</span>
+        </div>
+        <div class="wkp-tag">Web Development</div>
+        <h2 class="wkp-title">Stellar<br>Brand Studio</h2>
+        <p class="wkp-desc">A premium 3D website with immersive particle animations, custom CMS, and GPU-accelerated interactions for a luxury creative agency.</p>
+        <div class="wkp-tech">
+          <span>React</span><span>Three.js</span><span>GSAP</span><span>Node.js</span><span>Contentful</span>
+        </div>
+        <a href="contact.html" class="wkp-cta" data-cursor-label="Build Similar">
+          Build Something Similar
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <div class="wkp-accent-bar"></div>
+    </div>
+
+    <!-- Visual -->
+    <div class="wkp-visual" data-cursor-label="View Project">
+      <img class="wkp-img" src="img/img_05.jpeg" alt="Stellar Brand Studio">
+      <div class="wkp-color-wash"></div>
+      <div class="wkp-vis-gradient"></div>
+      <div class="wkp-vis-num">01</div>
+      <div class="wkp-vis-label">Stellar Brand Studio &nbsp;·&nbsp; Web Development</div>
+      <div class="wkp-vis-border"></div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       PROJECT 02 — NEXUS DASHBOARD
+  ────────────────────────────────────────── -->
+  <div class="wk-panel" id="wkp-1"
+       style="--pc:#4ADE80;--pc-rgb:74,222,128">
+    <div class="wkp-orb"></div>
+    <div class="wkp-overlay" id="wkp-ov-1"></div>
+
+    <div class="wkp-info">
+      <div class="wkp-ghost-num">02</div>
+      <div class="wkp-info-inner">
+        <div class="wkp-top-row">
+          <span class="wkp-idx">02 / 06</span>
+          <span class="wkp-year">2024</span>
+        </div>
+        <div class="wkp-tag">App Development</div>
+        <h2 class="wkp-title">Nexus<br>Dashboard</h2>
+        <p class="wkp-desc">Full-stack business management platform with real-time analytics, AI-powered insights, and a modular admin architecture built to scale.</p>
+        <div class="wkp-tech">
+          <span>Next.js</span><span>PostgreSQL</span><span>AI APIs</span><span>Docker</span>
+        </div>
+        <a href="contact.html" class="wkp-cta" data-cursor-label="Build Similar">
+          Build Something Similar
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <div class="wkp-accent-bar"></div>
+    </div>
+
+    <div class="wkp-visual" data-cursor-label="View Project">
+      <img class="wkp-img" src="img/img_06.jpeg" alt="Nexus Dashboard" style="object-position:left top">
+      <div class="wkp-color-wash"></div>
+      <div class="wkp-vis-gradient"></div>
+      <div class="wkp-vis-num">02</div>
+      <div class="wkp-vis-label">Nexus Dashboard &nbsp;·&nbsp; App Development</div>
+      <div class="wkp-vis-border"></div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       PROJECT 03 — VISIONARY AI STUDIO
+  ────────────────────────────────────────── -->
+  <div class="wk-panel" id="wkp-2"
+       style="--pc:#A855F7;--pc-rgb:168,85,247">
+    <div class="wkp-orb"></div>
+    <div class="wkp-overlay" id="wkp-ov-2"></div>
+
+    <div class="wkp-info">
+      <div class="wkp-ghost-num">03</div>
+      <div class="wkp-info-inner">
+        <div class="wkp-top-row">
+          <span class="wkp-idx">03 / 06</span>
+          <span class="wkp-year">2024</span>
+        </div>
+        <div class="wkp-tag">AI Solutions</div>
+        <h2 class="wkp-title">Visionary<br>AI Studio</h2>
+        <p class="wkp-desc">AI-powered creative platform that generates on-brand visuals and marketing copy with a single intelligent prompt — built for agencies at scale.</p>
+        <div class="wkp-tech">
+          <span>Python</span><span>OpenAI</span><span>Stable Diffusion</span><span>FastAPI</span>
+        </div>
+        <a href="contact.html" class="wkp-cta" data-cursor-label="Build Similar">
+          Build Something Similar
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <div class="wkp-accent-bar"></div>
+    </div>
+
+    <div class="wkp-visual" data-cursor-label="View Project">
+      <img class="wkp-img" src="img/img_09.jpeg" alt="Visionary AI Studio" style="object-position:left top">
+      <div class="wkp-color-wash"></div>
+      <div class="wkp-vis-gradient"></div>
+      <div class="wkp-vis-num">03</div>
+      <div class="wkp-vis-label">Visionary AI Studio &nbsp;·&nbsp; AI Solutions</div>
+      <div class="wkp-vis-border"></div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       PROJECT 04 — CINEMATIC BRAND REEL
+  ────────────────────────────────────────── -->
+  <div class="wk-panel" id="wkp-3"
+       style="--pc:#FF6B6B;--pc-rgb:255,107,107">
+    <div class="wkp-orb"></div>
+    <div class="wkp-overlay" id="wkp-ov-3"></div>
+
+    <div class="wkp-info">
+      <div class="wkp-ghost-num">04</div>
+      <div class="wkp-info-inner">
+        <div class="wkp-top-row">
+          <span class="wkp-idx">04 / 06</span>
+          <span class="wkp-year">2024</span>
+        </div>
+        <div class="wkp-tag">Content Production</div>
+        <h2 class="wkp-title">Cinematic<br>Brand Reel</h2>
+        <p class="wkp-desc">High-impact cinematic promotional campaign for a cutting-edge technology startup's global product launch — shot, edited, and graded in-house.</p>
+        <div class="wkp-tech">
+          <span>4K Video</span><span>After Effects</span><span>DaVinci Resolve</span><span>Cinema 4D</span>
+        </div>
+        <a href="contact.html" class="wkp-cta" data-cursor-label="Build Similar">
+          Build Something Similar
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <div class="wkp-accent-bar"></div>
+    </div>
+
+    <!-- No photo — use gradient + SVG deco -->
+    <div class="wkp-visual" data-cursor-label="View Project"
+         style="background:linear-gradient(135deg,#100304 0%,#220608 55%,#0a0202 100%)">
+      <div class="wkp-color-wash"></div>
+      <div class="wkp-vis-gradient"></div>
+      <!-- SVG film frame decoration -->
+      <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.18;z-index:2" viewBox="0 0 560 660" preserveAspectRatio="xMidYMid slice" fill="none">
+        <rect x="60" y="80" width="440" height="500" rx="4" stroke="rgba(255,107,107,.5)" stroke-width="1"/>
+        <rect x="80" y="100" width="400" height="460" rx="2" stroke="rgba(255,107,107,.3)" stroke-width=".5"/>
+        <!-- Film perforations top -->
+        <rect x="72" y="55" width="18" height="14" rx="3" stroke="rgba(255,107,107,.4)" stroke-width=".8"/>
+        <rect x="106" y="55" width="18" height="14" rx="3" stroke="rgba(255,107,107,.4)" stroke-width=".8"/>
+        <rect x="140" y="55" width="18" height="14" rx="3" stroke="rgba(255,107,107,.4)" stroke-width=".8"/>
+        <rect x="174" y="55" width="18" height="14" rx="3" stroke="rgba(255,107,107,.4)" stroke-width=".8"/>
+        <rect x="208" y="55" width="18" height="14" rx="3" stroke="rgba(255,107,107,.4)" stroke-width=".8"/>
+        <rect x="242" y="55" width="18" height="14" rx="3" stroke="rgba(255,107,107,.4)" stroke-width=".8"/>
+        <rect x="276" y="55" width="18" height="14" rx="3" stroke="rgba(255,107,107,.4)" stroke-width=".8"/>
+        <rect x="310" y="55" width="18" height="14" rx="3" stroke="rgba(255,107,107,.4)" stroke-width=".8"/>
+        <rect x="344" y="55" width="18" height="14" rx="3" stroke="rgba(255,107,107,.4)" stroke-width=".8"/>
+        <rect x="378" y="55" width="18" height="14" rx="3" stroke="rgba(255,107,107,.4)" stroke-width=".8"/>
+        <rect x="412" y="55" width="18" height="14" rx="3" stroke="rgba(255,107,107,.4)" stroke-width=".8"/>
+        <rect x="446" y="55" width="18" height="14" rx="3" stroke="rgba(255,107,107,.4)" stroke-width=".8"/>
+        <!-- Play icon -->
+        <circle cx="280" cy="330" r="52" stroke="rgba(255,107,107,.35)" stroke-width="1.5"/>
+        <polygon points="264,310 264,350 306,330" fill="rgba(255,107,107,.25)" stroke="rgba(255,107,107,.5)" stroke-width="1" stroke-linejoin="round"/>
+        <!-- Scanlines -->
+        <line x1="80" y1="200" x2="480" y2="200" stroke="rgba(255,107,107,.06)" stroke-width=".5"/>
+        <line x1="80" y1="240" x2="480" y2="240" stroke="rgba(255,107,107,.06)" stroke-width=".5"/>
+        <line x1="80" y1="280" x2="480" y2="280" stroke="rgba(255,107,107,.06)" stroke-width=".5"/>
+        <line x1="80" y1="320" x2="480" y2="320" stroke="rgba(255,107,107,.06)" stroke-width=".5"/>
+        <line x1="80" y1="360" x2="480" y2="360" stroke="rgba(255,107,107,.06)" stroke-width=".5"/>
+        <line x1="80" y1="400" x2="480" y2="400" stroke="rgba(255,107,107,.06)" stroke-width=".5"/>
+        <line x1="80" y1="440" x2="480" y2="440" stroke="rgba(255,107,107,.06)" stroke-width=".5"/>
+        <line x1="80" y1="480" x2="480" y2="480" stroke="rgba(255,107,107,.06)" stroke-width=".5"/>
+      </svg>
+      <div class="wkp-vis-num">04</div>
+      <div class="wkp-vis-label">Cinematic Brand Reel &nbsp;·&nbsp; Content Production</div>
+      <div class="wkp-vis-border"></div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       PROJECT 05 — EPOCH BRAND SYSTEM
+  ────────────────────────────────────────── -->
+  <div class="wk-panel" id="wkp-4"
+       style="--pc:#C4A46B;--pc-rgb:196,164,107">
+    <div class="wkp-orb"></div>
+    <div class="wkp-overlay" id="wkp-ov-4"></div>
+
+    <div class="wkp-info">
+      <div class="wkp-ghost-num">05</div>
+      <div class="wkp-info-inner">
+        <div class="wkp-top-row">
+          <span class="wkp-idx">05 / 06</span>
+          <span class="wkp-year">2024</span>
+        </div>
+        <div class="wkp-tag">Creative Branding</div>
+        <h2 class="wkp-title">Epoch<br>Brand System</h2>
+        <p class="wkp-desc">Complete visual identity — logo, type system, colour palette, brand guidelines, motion design, and full digital presence for a fintech startup.</p>
+        <div class="wkp-tech">
+          <span>Figma</span><span>Illustrator</span><span>Motion Design</span><span>Brand Strategy</span>
+        </div>
+        <a href="contact.html" class="wkp-cta" data-cursor-label="Build Similar">
+          Build Something Similar
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <div class="wkp-accent-bar"></div>
+    </div>
+
+    <div class="wkp-visual" data-cursor-label="View Project">
+      <img class="wkp-img" src="img/img_07.jpeg" alt="Epoch Brand System" style="object-position:center top">
+      <div class="wkp-color-wash"></div>
+      <div class="wkp-vis-gradient"></div>
+      <div class="wkp-vis-num">05</div>
+      <div class="wkp-vis-label">Epoch Brand System &nbsp;·&nbsp; Creative Branding</div>
+      <div class="wkp-vis-border"></div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       PROJECT 06 — EVENTFLOW PLATFORM
+  ────────────────────────────────────────── -->
+  <div class="wk-panel" id="wkp-5"
+       style="--pc:#38BDF8;--pc-rgb:56,189,248">
+    <div class="wkp-orb"></div>
+    <div class="wkp-overlay" id="wkp-ov-5"></div>
+
+    <div class="wkp-info">
+      <div class="wkp-ghost-num">06</div>
+      <div class="wkp-info-inner">
+        <div class="wkp-top-row">
+          <span class="wkp-idx">06 / 06</span>
+          <span class="wkp-year">2024</span>
+        </div>
+        <div class="wkp-tag">Web + App</div>
+        <h2 class="wkp-title">EventFlow<br>Platform</h2>
+        <p class="wkp-desc">Full-stack event management and booking platform with real-time seat mapping, Stripe payments, live notifications, and a mobile-first PWA experience.</p>
+        <div class="wkp-tech">
+          <span>React</span><span>Stripe</span><span>WebSockets</span><span>MongoDB</span>
+        </div>
+        <a href="contact.html" class="wkp-cta" data-cursor-label="Build Similar">
+          Build Something Similar
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <div class="wkp-accent-bar"></div>
+    </div>
+
+    <div class="wkp-visual" data-cursor-label="View Project">
+      <img class="wkp-img" src="img/img_08.jpeg" alt="EventFlow Platform" style="object-position:center top">
+      <div class="wkp-color-wash"></div>
+      <div class="wkp-vis-gradient"></div>
+      <div class="wkp-vis-num">06</div>
+      <div class="wkp-vis-label">EventFlow Platform &nbsp;·&nbsp; Web + App</div>
+      <div class="wkp-vis-border"></div>
+    </div>
+  </div>
+
+</div><!-- /wk-stack -->
+</div><!-- /wk-stack-wrap -->
+
+<!-- ═══════════════════════════════════════════
+     CTA SECTION
+════════════════════════════════════════════ -->
+<section class="wk-cta-section">
+  <div class="wk-cta-orb"></div>
+  <div class="wk-cta-inner">
+    <div>
+      <h2 class="wk-cta-h rv">
+        Ready to create<br>
+        something <span class="hl2">iconic?</span>
+      </h2>
+      <p class="wk-cta-sub rv d2">
+        Every project starts with a conversation. Tell us your vision and we'll engineer the experience around it.
+      </p>
+    </div>
+    <div class="wk-cta-btns rv d3">
+      <a href="contact.html" class="btn-pri" data-cursor-label="Contact">
+        Start a Project
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="services.html" class="btn-out" data-cursor-label="Services">
+        View Services
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Amogh<b>ya</b><br>Technologies</div>
+  <div class="f-contact">
+    <span class="f-contact-head"></span>
+    <p>Vyara Amoghya group of Industries</p>
+    <p>Tc palya main road, Bengaluru</p>
+    <p>Karnataka 560036, India</p>
+    <p><a href="tel:+918147279758">+91 81472 79758</a></p>
+    <p><a href="mailto:amoghyatechnologies@gmail.com">amoghyatechnologies@gmail.com</a></p>
+  </div>
+  <div class="f-copy">&copy; 2024 Amoghya Technologies.<br>All rights reserved.</div>
+  <ul class="f-links">
+    <li><a href="https://www.instagram.com/amoghyatechnologies?igsh=MWZ1ZGNmamFhNGZtZA==" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://m.facebook.com/profile.php?id=61590304693775" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+  </ul>
+</footer>
+
+<!-- PAGE NAV -->
+<nav class="pg-nav">
+  <a href="services.html" class="pg-arrow prev">
+    <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    Services
+  </a>
+  <a href="process.html" class="pg-arrow next">
+    Process
+    <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+  </a>
+</nav>
+
+<!-- SCRIPTS -->
+<script src="main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+'use strict';
+if(typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+gsap.registerPlugin(ScrollTrigger);
+
+/* ── STACK ───────────────────────────────────── */
+var stack    = document.getElementById('wk-stack');
+var panels   = gsap.utils.toArray('.wk-panel');
+var overlays = gsap.utils.toArray('.wkp-overlay');
+var dots     = document.querySelectorAll('.wk-dot');
+var hudLabel = document.getElementById('wk-hud-label');
+var hudCount = document.getElementById('wk-hud-count');
+var spineFill = document.getElementById('wk-spine-fill');
+var N = panels.length;
+
+var NAMES = [
+  'Stellar Brand Studio',
+  'Nexus Dashboard',
+  'Visionary AI Studio',
+  'Cinematic Brand Reel',
+  'Epoch Brand System',
+  'EventFlow Platform'
+];
+
+/* z-stacking — each incoming panel sits above the one before */
+gsap.set(panels,   { zIndex: function(i){ return i + 1; } });
+gsap.set(overlays, { zIndex: function(i){ return i + 2; } });
+/* all except first start below viewport */
+gsap.set(panels.slice(1), { yPercent: 100 });
+
+var lastIdx = 0;
+panels[0].classList.add('wk-active');
+
+function setActive(idx) {
+  if(idx === lastIdx) return;
+  panels[lastIdx].classList.remove('wk-active');
+  panels[idx].classList.add('wk-active');
+  lastIdx = idx;
+  dots.forEach(function(d, i){ d.classList.toggle('active', i === idx); });
+  if(hudLabel) hudLabel.textContent = NAMES[idx];
+  if(hudCount)  hudCount.textContent  = String(idx+1).padStart(2,'0') + ' / 0' + N;
+}
+
+/* Build scrub timeline */
+var tl = gsap.timeline({ defaults: { ease: 'none', duration: 1 } });
+for(var i = 1; i < N; i++){
+  tl.to(panels[i],   { yPercent: 0 }, i - 1);
+  tl.to(panels[i-1], { scale: 0.93, borderRadius: '14px' }, i - 0.6);
+  tl.to(overlays[i-1], { opacity: 0.58 }, i - 0.6);
+}
+
+ScrollTrigger.create({
+  id: 'wk-st',
+  trigger: stack,
+  pin: true,
+  start: 'top top',
+  end: '+=' + (N - 1) * 130 + 'vh',
+  scrub: 0.85,
+  animation: tl,
+  onUpdate: function(self){
+    var pct = self.progress;
+    var idx = Math.min(N-1, Math.floor(pct * N + 0.002));
+    setActive(idx);
+    if(spineFill) spineFill.style.height = (pct * 100).toFixed(2) + '%';
+  }
+});
+
+/* Dot clicks */
+dots.forEach(function(dot, i){
+  dot.addEventListener('click', function(){
+    var st = ScrollTrigger.getById('wk-st');
+    if(!st) return;
+    var target = i === 0
+      ? st.start
+      : st.start + (i / (N - 1)) * (st.end - st.start);
+    window.scrollTo({ top: target, behavior: 'smooth' });
+  });
+});
+
+/* ── HERO PARALLAX ───────────────────────────── */
+gsap.to('.wk-hero-content', {
+  yPercent: -26, ease: 'none',
+  scrollTrigger: { trigger: '.wk-hero', start: 'top top', end: 'bottom top', scrub: 1 }
+});
+gsap.to('.wk-hero-bg-word', {
+  yPercent: -12, ease: 'none',
+  scrollTrigger: { trigger: '.wk-hero', start: 'top top', end: 'bottom top', scrub: 1.3 }
+});
+gsap.to('.wk-hero-scroll', {
+  opacity: 0, yPercent: -40, ease: 'none',
+  scrollTrigger: { trigger: '.wk-hero', start: 'top top', end: '35% top', scrub: 1 }
+});
+
+/* ── REVEAL ANIMATIONS ───────────────────────── */
+document.querySelectorAll('.rv').forEach(function(el){
+  ScrollTrigger.create({
+    trigger: el, start: 'top 88%', once: true,
+    onEnter: function(){ el.classList.add('in'); }
+  });
+});
+
+})();
+</script>
+</body>
+</html>
