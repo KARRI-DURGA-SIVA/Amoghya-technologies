@@ -8,8 +8,18 @@ const PORT = process.env.PORT || 3000;
 
 // Middleware
 app.use(cors());
-app.use(express.json()); // Parse JSON bodies
+app.use(express.json({ limit: '25kb' })); // Parse JSON bodies
 app.use(express.static(__dirname)); // Serve static files from current directory
+
+const escapeHtml = (value = '') =>
+  String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+const cleanHeader = (value = '') => String(value).replace(/[\r\n]+/g, ' ').trim();
 
 // Configure Nodemailer transporter
 const transporter = nodemailer.createTransport({
@@ -18,6 +28,10 @@ const transporter = nodemailer.createTransport({
     user: process.env.EMAIL_USER,
     pass: process.env.EMAIL_PASS
   }
+});
+
+app.get('/healthz', (req, res) => {
+  res.status(200).json({ status: 'ok' });
 });
 
 // API Endpoint to handle contact form submission
@@ -29,21 +43,35 @@ app.post('/api/contact', async (req, res) => {
       return res.status(400).json({ error: 'Name, email, and message are required.' });
     }
 
+    if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+      console.error('Email service is not configured. Set EMAIL_USER and EMAIL_PASS.');
+      return res.status(500).json({ error: 'Email service is not configured.' });
+    }
+
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
+    const safePhone = escapeHtml(phone || 'Not provided');
+    const safeService = escapeHtml(service || 'General Inquiry');
+    const safeBudget = escapeHtml(budget || 'Not applicable/Not selected');
+    const safeMessage = escapeHtml(msg).replace(/\n/g, '<br>');
+    const headerName = cleanHeader(name);
+    const headerService = cleanHeader(service || 'General Inquiry');
+
     // Build the email content
     const mailOptions = {
-      from: `"${name}" <${process.env.EMAIL_USER}>`, // Send via authenticated email
+      from: `"${headerName}" <${process.env.EMAIL_USER}>`, // Send via authenticated email
       replyTo: email, // Direct replies back to the user
       to: process.env.RECEIVER_EMAIL || process.env.EMAIL_USER,
-      subject: `New Lead: ${service || 'General Inquiry'} from ${name}`,
+      subject: `New Lead: ${headerService} from ${headerName}`,
       html: `
         <h2>New Contact Form Submission</h2>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Phone:</strong> ${phone || 'Not provided'}</p>
-        <p><strong>Service Required:</strong> ${service || 'Not selected'}</p>
-        <p><strong>Budget Range:</strong> ${budget || 'Not applicable/Not selected'}</p>
+        <p><strong>Name:</strong> ${safeName}</p>
+        <p><strong>Email:</strong> ${safeEmail}</p>
+        <p><strong>Phone:</strong> ${safePhone}</p>
+        <p><strong>Service Required:</strong> ${safeService}</p>
+        <p><strong>Budget Range:</strong> ${safeBudget}</p>
         <h3>Project Brief:</h3>
-        <p>${msg.replace(/\n/g, '<br>')}</p>
+        <p>${safeMessage}</p>
       `
     };
 
